@@ -5,32 +5,26 @@ using namespace std;
 
 class VendingBank{
 public:
+// Constructor
+//Dog(const std::string& color, int height)
+//: color_(color), height_(height) {}
 VendingBank();
-VendingBank(int id, int penny, int nickel, int dime, int quarter);
+VendingBank(int id, int balance)
+    :id_(id), balance_(balance){}
 
 // getters-setters
 int id() const;
-void penny();
-void nickel();
-void dime();
-void quarter();
 
 // FILL IN FURTHER PUBLIC FUNCTIONS HERE
-int balance(); //sum of inputted coins
-int cost(string product); //cost of product
-bool purchase(int cost, int balance); //T/F if balance => cost of product
-bool returnChange(); //if balance > cost of product, return remainder
+void insert_coin(int amount); //coin input
+int balance() const; //sum of inputted coins
+bool vend_item(int price); //T/F if balance => cost of product
+bool return_change(); //if balance > cost of product, return remainder
 
 private:
-// id_ is a unique identifier for the VendingBank
-// much like a serial number
-int id_;
+int id_; // id_ is a unique identifier for the VendingBank. Much like a serial number
 // FILL IN FURTHER DATA MEMBERS HERE
-int penny_;
-int nickel_;
-int dime_;
-int quarter_;
-
+int balance_;
 
 };
 #endif
